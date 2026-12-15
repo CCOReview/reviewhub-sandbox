@@ -1,0 +1,41 @@
+name: Request sandbox review
+
+on:
+  workflow_dispatch:
+    inputs:
+      pull_number:
+        description: Open pull request number in this repository
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  submit:
+    name: Verify review receipt
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    environment: pre
+    steps:
+      - name: Require the trusted branch and repository
+        env:
+          REPO_ID: ${{ github.repository_id }}
+          OWNER_ID: ${{ github.repository_owner_id }}
+        run: |
+          test "$GITHUB_REF" = "refs/heads/main"
+          test "$OWNER_ID" = "369388340"
+          test "$REPO_ID" = "1497664859"
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+          sparse-checkout: review_request.py
+          sparse-checkout-cone-mode: false
+      - name: Submit the PR snapshot and verify the receipt
+        env:
+          PR_NUMBER: ${{ inputs.pull_number }}
+          GH_TOKEN: ${{ github.token }}
+          PRE_REVIEW_URL: ${{ secrets.PRE_REVIEW_URL }}
+          PRE_CI_TOKEN: ${{ secrets.PRE_CI_TOKEN }}
+        run: python3 -I review_request.py
