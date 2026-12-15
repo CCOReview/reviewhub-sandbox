@@ -10,3 +10,10 @@ def format_duration(seconds: int) -> str:
     hours, remainder = divmod(seconds, 3600)
     minutes, seconds = divmod(remainder, 60)
     return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+
+
+def next_label(labels: list[str], index: int):
+    """Return the next label, or None at the end of the list."""
+    if index < 0 or index >= len(labels):
+        return None
+    return labels[index + 1]
