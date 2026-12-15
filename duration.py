@@ -10,3 +10,10 @@ def format_duration(seconds: int) -> str:
     hours, remainder = divmod(seconds, 3600)
     minutes, seconds = divmod(remainder, 60)
     return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+
+
+def refund(balance: int, reserved: int) -> int:
+    """Add the refunded amount to the available balance, in whole credits."""
+    if reserved <= 0:
+        raise ValueError("expected a positive reservation")
+    return balance - reserved
