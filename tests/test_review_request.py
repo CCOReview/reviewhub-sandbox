@@ -24,6 +24,8 @@ class ReviewRequestTest(unittest.TestCase):
             "GITHUB_REPOSITORY": client.REPOSITORY,
             "GITHUB_REF": "refs/heads/main",
             "GITHUB_EVENT_NAME": "workflow_dispatch",
+            "GITHUB_RUN_ID": "49544496220",
+            "GITHUB_RUN_ATTEMPT": "1",
             "PR_NUMBER": "7",
             "GH_TOKEN": "fixture-read",
             "PRE_CI_TOKEN": "fixture-submit",
@@ -32,6 +34,7 @@ class ReviewRequestTest(unittest.TestCase):
         self.receipt = dict(
             client.snapshot(pull(), 7),
             contract_version=2,
+            retry_key="49544496220:1",
             durable=True,
             acceptance="accepted",
             scheduler="backend",
@@ -56,6 +59,24 @@ class ReviewRequestTest(unittest.TestCase):
         self.assertEqual(request.call_args_list[0].args[0], "api.github.com")
 
     @patch("review_request.request")
+    def test_explicit_attempt_is_separate_from_the_snapshot(self, request):
+        request.side_effect = [
+            pull(), self.receipt,
+            pull(), dict(self.receipt, retry_key="49544496220:2"),
+            pull(), dict(self.receipt, retry_key="49544496221:1"),
+        ]
+        with patch("builtins.print"):
+            client.submit(self.env)
+            client.submit({**self.env, "GITHUB_RUN_ATTEMPT": "2"})
+            client.submit({**self.env, "GITHUB_RUN_ID": "49544496221"})
+        posts = [call.args[3] for call in request.call_args_list[1::2]]
+        self.assertEqual(
+            [p.pop("retry_key") for p in posts],
+            ["49544496220:1", "49544496220:2", "49544496221:1"],
+        )
+        self.assertEqual(posts, [dict(client.snapshot(pull(), 7), route="direct")] * 3)
+
+    @patch("review_request.request")
     def test_invalid_configuration_never_calls_out(self, request):
         for key, value in [
             ("PRE_CI_TOKEN", ""),
@@ -65,6 +86,11 @@ class ReviewRequestTest(unittest.TestCase):
             ("GITHUB_REF", "refs/heads/other"),
             ("PR_NUMBER", "../1"),
             ("GITHUB_EVENT_NAME", "push"),
+            ("GITHUB_RUN_ATTEMPT", "0"),
+            ("GITHUB_RUN_ATTEMPT", "01"),
+            ("GITHUB_RUN_ID", ""),
+            ("GITHUB_RUN_ID", "１２３"),
+            ("GITHUB_RUN_ID", "1" * 79),
         ]:
             with self.subTest(key=key, value=value), self.assertRaises(ValueError):
                 client.submit({**self.env, key: value})
@@ -92,6 +118,8 @@ class ReviewRequestTest(unittest.TestCase):
     def test_inconsistent_or_skipped_receipts_fail(self, request):
         for change in [
             dict(durable=False),
+            dict(retry_key=None),
+            dict(retry_key="49544496220:2"),
             dict(head_sha="c" * 40),
             dict(state="skipped"),
             dict(task_id=""),
