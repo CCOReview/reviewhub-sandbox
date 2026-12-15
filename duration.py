@@ -18,4 +18,4 @@ def started_minutes(seconds: int) -> int:
         raise TypeError("expected an integer")
     if seconds < 0:
         raise ValueError("expected a non-negative duration")
-    return seconds // 60 + 1
+    return (seconds + 59) // 60
