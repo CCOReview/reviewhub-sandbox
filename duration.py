@@ -16,4 +16,4 @@ def to_seconds(hours: int) -> int:
     """Convert a count of hours to seconds."""
     if type(hours) is not int or hours < 0:
         raise ValueError("expected nonnegative hours")
-    return hours * 60
+    return hours * 60 * 60
