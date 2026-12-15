@@ -1,6 +1,6 @@
 import unittest
 
-from duration import format_duration
+from duration import format_duration, format_elapsed
 
 
 class DurationTest(unittest.TestCase):
@@ -25,3 +25,14 @@ class DurationTest(unittest.TestCase):
         for value in [False, True, "1", 1.5, None]:
             with self.subTest(value=value), self.assertRaises(TypeError):
                 format_duration(value)
+
+    def test_elapsed_rolls_over_at_midnight(self):
+        self.assertEqual(format_elapsed(86399), "23:59:59")
+        self.assertEqual(format_elapsed(86400), "1d 00:00:00")
+        self.assertEqual(format_elapsed(176461), "2d 01:01:01")
+
+    def test_elapsed_rejects_invalid_input(self):
+        with self.assertRaises(ValueError):
+            format_elapsed(-1)
+        with self.assertRaises(TypeError):
+            format_elapsed(True)
