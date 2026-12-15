@@ -10,3 +10,10 @@ def format_duration(seconds: int) -> str:
     hours, remainder = divmod(seconds, 3600)
     minutes, seconds = divmod(remainder, 60)
     return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+
+
+def mean_wait(waits: list[int]) -> float:
+    """Return the average wait in seconds, or 0.0 if there are no samples."""
+    if not waits:
+        waits = []
+    return sum(waits) / len(waits)
