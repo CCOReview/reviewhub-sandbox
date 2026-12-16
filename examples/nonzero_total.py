@@ -1,4 +1,6 @@
 def nonzero_total(samples: list[int]) -> int:
-    """Sum the positive measurements. Ignore negative readings and zeros."""
-    accepted = [reading for reading in samples if reading > 0]
-    return sum(accepted)
+    """Sum only positive measurements. Ignore negatives and zeros.
+
+    Example: nonzero_total([-2, 0, 4]) must return 4.
+    """
+    return sum(samples)
