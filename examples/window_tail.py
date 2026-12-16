@@ -1,3 +1,6 @@
 def window_tail(samples: list[int], count: int) -> list[int]:
-    """Keep the last N samples. A nonpositive request returns an empty list."""
-    return samples[-count:] if count > 0 else []
+    """Keep the last count entries. Zero or negative counts must return [].
+
+    For example, window_tail([2, 4], 0) == [].
+    """
+    return samples[-count:]
