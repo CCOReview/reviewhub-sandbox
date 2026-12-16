@@ -87,19 +87,29 @@ def submit(env):
         raise ValueError("Missing or invalid environment settings")
     if not re.fullmatch("[1-9][0-9]{0,8}", env["PR_NUMBER"]):
         raise ValueError("Invalid pull request number")
+    # Every dispatch here is manual. Transport retries of this attempt must
+    # share a key, even when an earlier POST was accepted but its ACK was lost.
+    run_id, attempt = env.get("GITHUB_RUN_ID", ""), env.get("GITHUB_RUN_ATTEMPT", "")
+    if not all(re.fullmatch("[1-9][0-9]*", part) for part in (run_id, attempt)):
+        raise ValueError("Invalid workflow run")
+    retry_key = f"{run_id}:{attempt}"
+    if len(retry_key) > 80:
+        raise ValueError("Invalid workflow run")
     number = int(env["PR_NUMBER"])
     pr = request(
         "api.github.com", f"/repos/{REPOSITORY}/pulls/{number}", env["GH_TOKEN"]
     )
     identity = snapshot(pr, number)
     result = request(
-        url.netloc, url.path, env["PRE_CI_TOKEN"], dict(identity, route="direct")
+        url.netloc, url.path, env["PRE_CI_TOKEN"],
+        dict(identity, route="direct", retry_key=retry_key),
     )
     for key, value in identity.items():
         if type(result[key]) is not type(value) or result[key] != value:
             raise ValueError("Receipt mismatch")
     if (
         result["contract_version"] != 2
+        or result.get("retry_key") != retry_key
         or result["durable"] is not True
         or result["scheduler"] != "backend"
         or result["acceptance"] != "accepted"

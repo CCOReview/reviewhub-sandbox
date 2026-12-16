@@ -21,3 +21,5 @@ Use [Request sandbox review](https://github.com/CCOReview/reviewhub-sandbox/acti
 The `pre` environment must have the dedicated HTTPS gateway URL in `PRE_REVIEW_URL` and its scoped token in `PRE_CI_TOKEN`. Without those secrets the request stops before contacting the gateway. There is no default destination. Repeating an unchanged request reuses its identity.
 
 A successful submission confirms a durable receipt. The review result is reported separately. Neither workflow runs on a push or when a pull request opens.
+
+Each manual run sends the trusted Actions run ID and attempt as `retry_key`. Replaying that attempt reuses the receipt. Starting another run or rerunning the workflow asks the backend to verify the current title and description against the same snapshot.
