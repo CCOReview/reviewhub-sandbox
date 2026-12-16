@@ -1,3 +1,7 @@
 def empty_fields(labels: list[str]) -> int:
-    """Count missing labels, treating whitespace as empty."""
-    return sum(1 for value in labels if not value.strip())
+    """Count empty and whitespace-only strings, including tabs."""
+    missing = 0
+    for value in labels:
+        if not value.strip():
+            missing += 1
+    return missing
