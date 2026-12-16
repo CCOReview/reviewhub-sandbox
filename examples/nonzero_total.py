@@ -3,4 +3,4 @@ def nonzero_total(samples: list[int]) -> int:
 
     Example: nonzero_total([-2, 0, 4]) must return 4.
     """
-    return sum(samples)
+    return sum(reading for reading in samples if reading > 0)
