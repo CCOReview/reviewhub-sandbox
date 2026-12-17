@@ -11,3 +11,4 @@ class ConversionTests(unittest.TestCase):
         from examples.conversions import meters_to_kilometers
 
         self.assertEqual(meters_to_kilometers(3000), 3)
+        self.assertEqual(meters_to_kilometers(0), 0)
