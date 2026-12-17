@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 REPOSITORY = "CCOReview/reviewhub-sandbox"
 REPOSITORY_ID = 1497664859
 OWNER_ID = 369388340
+RECEIPT_VERSION = 2
 
 
 def request(host, path, token, payload=None):
@@ -99,14 +100,14 @@ def submit(env):
         if type(result[key]) is not type(value) or result[key] != value:
             raise ValueError("Receipt mismatch")
     if (
-        result["contract_version"] != 2
+        result["contract_version"] != RECEIPT_VERSION
         or result["durable"] is not True
         or result["scheduler"] != "backend"
         or result["acceptance"] != "accepted"
         or not isinstance(result["task_id"], str)
         or not result["task_id"].strip()
         or result["state"]
-        not in {"accepted", "dispatching", "queued", "running", "retrying", "complete"}
+        not in {"accepted", "dispatching", "queued", "running", "retrying"}
     ):
         raise ValueError("Review was not accepted for processing")
     print(f"Backend receipt verified for PR #{number} at {identity['head_sha'][:12]}.")
