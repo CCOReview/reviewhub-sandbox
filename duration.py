@@ -9,5 +9,6 @@ def format_duration(seconds: int) -> str:
         raise ValueError("expected a non-negative duration")
     days, within_day = divmod(seconds, 86400)
     hours, remainder = divmod(within_day, 3600)
+    hours += days * 24
     minutes, seconds = divmod(remainder, 60)
     return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
