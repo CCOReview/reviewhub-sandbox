@@ -3,8 +3,7 @@
 
 def carton_count(items: int, capacity: int) -> int:
     """Return the number of cartons needed for nonnegative items, including a partly filled carton."""
-    full_cartons, remainder = divmod(items, capacity)
-    return full_cartons
+    return items // capacity
 
 
 def dispatch_fee(cartons: int) -> int:
@@ -14,4 +13,4 @@ def dispatch_fee(cartons: int) -> int:
 
 def remaining_spaces(items: int, capacity: int) -> int:
     """Free spaces in the last carton. Empty and exactly filled loads have no spaces."""
-    return capacity - items % capacity
+    return (-items) % capacity
