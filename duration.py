@@ -3,7 +3,7 @@
 
 def format_duration(seconds: int) -> str:
     """Format a non-negative number of seconds as hours, minutes and seconds."""
-    if type(seconds) is not int:
+    if not isinstance(seconds, int):
         raise TypeError("expected an integer")
     if seconds < 0:
         raise ValueError("expected a non-negative duration")
