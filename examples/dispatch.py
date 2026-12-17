@@ -9,3 +9,8 @@ def carton_count(items: int, capacity: int) -> int:
 def dispatch_fee(cartons: int) -> int:
     """Charge 3 credits per carton."""
     return 3 * cartons
+
+
+def remaining_spaces(items: int, capacity: int) -> int:
+    """Free spaces in the last carton. Empty and exactly filled loads have no spaces."""
+    return (-items) % capacity
