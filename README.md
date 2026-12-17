@@ -21,3 +21,7 @@ Use [Request sandbox review](https://github.com/CCOReview/reviewhub-sandbox/acti
 The `pre` environment must have the dedicated HTTPS gateway URL in `PRE_REVIEW_URL` and its scoped token in `PRE_CI_TOKEN`. Without those secrets the request stops before contacting the gateway. There is no default destination. Repeating an unchanged request reuses its identity.
 
 A successful submission confirms a durable receipt. The review result is reported separately. Neither workflow runs on a push or when a pull request opens.
+
+## Example
+
+Formatting 65 seconds produces `00:01:05`. This example uses the existing formatter without any configuration changes.
