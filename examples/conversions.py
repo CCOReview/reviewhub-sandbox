@@ -1,11 +1,18 @@
 """Display conversions for the metering service."""
 
+from . import _display_units
+
 
 def fahrenheit(celsius: float) -> float:
     """Convert a temperature in degrees Celsius to degrees Fahrenheit."""
-    return celsius * 9 / 5 + 30
+    return _display_units.to_fahrenheit(celsius)
 
 
 def miles(kilometers: float) -> float:
     """Convert kilometers to miles."""
-    return kilometers / 1.609344
+    return _display_units.to_miles(kilometers)
+
+
+def meters_to_kilometers(meters: int) -> float:
+    """Keep sub-kilometer precision in the metric display."""
+    return _display_units.to_kilometers(meters)
