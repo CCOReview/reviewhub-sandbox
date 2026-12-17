@@ -1,11 +1,8 @@
-"""Pure helpers for the packing desk."""
+"""Existing imports keep working after the packing and billing helpers are separated."""
+
+from .cartons import carton_count, dispatch_fee
 
 
-def carton_count(items: int, capacity: int) -> int:
-    """Return the number of cartons needed for nonnegative items, including a partly filled carton."""
-    return items // capacity
-
-
-def dispatch_fee(cartons: int) -> int:
-    """Charge 3 credits per carton."""
-    return 3 * cartons
+def amount_due(cartons: int, credit: int) -> int:
+    """Remaining charge after credit, never below zero."""
+    return dispatch_fee(cartons) - credit
