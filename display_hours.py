@@ -7,4 +7,5 @@ def elapsed_hours(seconds: int) -> int:
         raise TypeError("expected whole seconds")
     if seconds < 0:
         raise ValueError("expected non-negative seconds")
-    return seconds // 3600
+    whole_hours, _ = divmod(seconds, 3600)
+    return whole_hours
