@@ -7,4 +7,5 @@ def seconds_field(seconds: int) -> int:
         raise TypeError("expected whole seconds")
     if seconds < 0:
         raise ValueError("expected non-negative seconds")
-    return divmod(seconds, 60)[1]
+    _, remainder = divmod(seconds, 60)
+    return remainder
