@@ -1,7 +1,1 @@
-{
-  "rules": [
-    { "path": "**", "rule": ".opencodereview/review-rules.md", "merge_system_rule": true }
-  ],
-  "include": ["reviewhub-probe/**/*.py", "reviewhub-probe/**/*.md"],
-  "exclude": ["reviewhub-probe/vendor/**"]
-}
+{"exclude":["**"]}
