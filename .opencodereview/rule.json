@@ -1,1 +1,5 @@
-{"exclude":["**"]}
+{
+  "rules": [
+    { "path": "duration.py", "rule": "Check integer rounding at minute boundaries. RESTORED_SCOPE_48", "merge_system_rule": true }
+  ]
+}
