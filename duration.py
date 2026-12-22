@@ -10,3 +10,12 @@ def format_duration(seconds: int) -> str:
     hours, remainder = divmod(seconds, 3600)
     minutes, seconds = divmod(remainder, 60)
     return f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+
+
+def whole_minutes(seconds: int) -> int:
+    """Return the number of complete minutes in a non-negative duration."""
+    if type(seconds) is not int:
+        raise TypeError("expected an integer")
+    if seconds < 0:
+        raise ValueError("expected a non-negative duration")
+    return seconds // 60
