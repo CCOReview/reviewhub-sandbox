@@ -1,1 +1,2 @@
 duration.py text eol=lf
+tests/*.py text eol=lf
